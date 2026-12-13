@@ -87,8 +87,6 @@ h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 
 .btn svg{width:22px;height:22px}
 .btn.wa svg{color:#25D366}
 .slot{display:flex;flex-direction:column}
-.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;align-self:center;width:200px;padding:4px;border-radius:999px;background:#E6E6EA}
 .seg button{position:relative;z-index:1;border:0;background:none;height:32px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:color .3s}
 .seg button[aria-pressed="true"]{color:#fff}
@@ -120,6 +118,14 @@ h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 
 .done .pos span{background:linear-gradient(90deg,var(--green),#1FA85B);-webkit-background-clip:text;background-clip:text;color:transparent}
 .done p{margin-top:8px;color:var(--ink2);font-weight:600}
 .done p+p{margin-top:2px;color:var(--muted);font-weight:400;font-size:14px}
+.step{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.step .more{display:flex;flex-direction:column;gap:8px}
+.fine.ok{color:var(--green);font-weight:600}
+.safe{display:flex;gap:12px;align-items:flex-start;margin:-6px 0 18px;padding:14px 16px;border-radius:18px;background:rgba(46,194,111,.1);color:#137A43}
+.safe svg{flex:none;width:30px;height:30px;color:var(--green)}
+.safe b{display:block;font-size:16px;margin-bottom:4px}
+.safe ul{list-style:none;display:grid;gap:3px;font-size:13.5px;line-height:1.35}
+.safe li::before{content:"✓ ";font-weight:800}
 .pop{animation:pop .7s var(--spring)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 
@@ -264,8 +270,8 @@ footer details a{text-decoration:underline}
 .grab{display:block;width:40px;height:5px;border-radius:99px;background:#DDDDE1;margin:0 auto 16px}
 .panel h3{font:800 24px/1.1 var(--head);letter-spacing:-.02em;margin-bottom:16px}
 .panel ol{list-style:none;counter-reset:s;display:grid;gap:12px;margin-bottom:22px}
-.panel li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink2)}
-.panel li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink)}
+.panel ol li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink2)}
+.panel ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ink)}
 .hash{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center;word-break:break-all}
 @keyframes sheetUp{from{transform:translateY(100%)}}
 @keyframes fadeIn{from{opacity:0}}
@@ -399,6 +405,7 @@ footer details a{text-decoration:underline}
     <i class="grab" aria-hidden="true"></i>
     <h3 id="sheetT" data-t="sheetT"></h3>
     <ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+    <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="currentColor" fill-opacity=".15"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><div><b data-t="safeT"></b><ul><li data-t="safe1"></li><li data-t="safe2"></li><li data-t="safe3"></li></ul></div></div>
     <a class="btn" id="apkGo" href="ScrollFee.apk" download="ScrollFee-1.5.1.apk"></a>
     <p class="hash">v1.5.1 · Android 8+ · 64-bit · SHA-256 6bf32a37ac778c7b655a6fbb02d1c00396ab2af13430f76a2b2410b7116b94d4</p>
   </div>
@@ -431,7 +438,7 @@ var T = PL ? {
   soon: "Wkrótce na Androida i iPhone’a",
   h1: "Scrollowanie\nma teraz cenę.",
   sub: "Ty ustalasz darmowe minuty na dzień. Potem TikTok, Reelsy i Shortsy kosztują.",
-  wa: "Dołącz na WhatsAppie", or: "albo", email: "E-mail", phone: "Telefon", float: "Zapisz się",
+  email: "E-mail", phone: "Telefon", float: "Zapisz się",
   sheetT: "APK we wczesnym dostępie",
   s1: "Pobierz plik i dotknij <b>Zainstaluj</b>. Jeśli Android zapyta, pozwól przeglądarce instalować aplikacje.",
   s2: "Android 13+: <b>Informacje o aplikacji → ⋮ → Zezwól na ustawienia z ograniczonym dostępem</b>. Bez tego nie włączysz blokady.",
@@ -439,7 +446,11 @@ var T = PL ? {
   dl: "Pobierz APK · 7,6 MB", inapp: "Otwórz w Chrome, żeby pobrać",
   share: "Wyślij komuś, kto za dużo scrolluje", shareText: "ScrollFee: scrollowanie ma teraz cenę. Zapisz się:",
   dataT: "Dane z listy",
-  dataP: "E-mail albo numer zapisujemy tylko po to, żeby dać znać o starcie ScrollFee. Dane leżą w UE (Supabase, Frankfurt). Odpisz „STOP” na naszą wiadomość albo <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">napisz do nas</a>, a usuniemy je.",
+  safeT: "Bezpieczny plik", safe1: "Ten sam kod, co wersja dla Google Play", safe2: "Podpisany cyfrowo przez twórcę ScrollFee",
+  safe3: "Ostrzeżenie Androida to standard przy każdym pliku spoza sklepu",
+  waJoin: "Dołącz do grupy na WhatsAppie", waNeedPhone: "Podaj numer, którym dołączysz do grupy.", next: "Dalej", add: "Dodaj",
+  addEmailT: "Dodaj też e-mail (opcjonalnie)", addPhoneT: "Dodaj też numer (opcjonalnie)", addedOk: "Dodane. Dzięki!", taken: "Ten kontakt już jest na liście.",
+  dataP: "E-mail i numer zapisujemy tylko po to, żeby dać znać o starcie ScrollFee. Dane leżą w UE (Supabase, Frankfurt). Odpisz „STOP” na naszą wiadomość albo <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">napisz do nas</a>, a usuniemy je.",
   phEmail: "twoj@email.pl", phPhone: "+48 600 000 000", go: "Dołącz",
   fine: "Za darmo. Napiszemy tylko w dniu startu.", apk: "Pobierz APK", apkNote: "Android",
   badEmail: "Wpisz poprawny e-mail.", badPhone: "Wpisz numer z kierunkowym, np. +48 600 000 000.", fail: "Nie udało się zapisać. Spróbuj jeszcze raz.",
@@ -455,7 +466,7 @@ var T = PL ? {
   soon: "Coming soon to Android & iPhone",
   h1: "Scrolling now\nhas a price.",
   sub: "You pick your free minutes a day. After that, TikTok, Reels and Shorts cost you.",
-  wa: "Join us on WhatsApp", or: "or", email: "Email", phone: "Phone", float: "Join the waitlist",
+  email: "Email", phone: "Phone", float: "Join the waitlist",
   sheetT: "Early access APK",
   s1: "Download the file and tap <b>Install</b>. If Android asks, allow your browser to install apps.",
   s2: "Android 13+: <b>App info → ⋮ → Allow restricted settings</b>. You need it to turn the block on.",
@@ -463,7 +474,11 @@ var T = PL ? {
   dl: "Download APK · 7.6 MB", inapp: "Open in Chrome to download",
   share: "Send to a heavy scroller", shareText: "ScrollFee: scrolling now has a price. Get in line:",
   dataT: "Waitlist data",
-  dataP: "We keep your email or number only to tell you when ScrollFee launches. Stored in the EU (Supabase, Frankfurt). Reply STOP to our message or <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">contact us</a> and we delete it.",
+  safeT: "Safe file", safe1: "Same code as the Google Play version", safe2: "Digitally signed by the ScrollFee developer",
+  safe3: "Android warns about every app from outside the store. That's normal",
+  waJoin: "Join the WhatsApp group", waNeedPhone: "Enter the number you'll join with.", next: "Next", add: "Add",
+  addEmailT: "Add your email too (optional)", addPhoneT: "Add your number too (optional)", addedOk: "Added. Thanks!", taken: "That one is already on the list.",
+  dataP: "We keep your email and number only to tell you when ScrollFee launches. Stored in the EU (Supabase, Frankfurt). Reply STOP to our message or <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">contact us</a> and we delete it.",
   phEmail: "you@email.com", phPhone: "+1 555 000 0000", go: "Join",
   fine: "Free. We only message you on launch day.", apk: "Download APK", apkNote: "Android",
   badEmail: "Enter a valid email.", badPhone: "Add your country code, e.g. +1 555 000 0000.", fail: "Couldn't save that. Try again.",
@@ -669,16 +684,15 @@ $("back").addEventListener("click", function () {
 /* ── Sign-up ──────────────────────────────────────────────────────────── */
 var src = (q.get("ref") || q.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 60);
 var saved = null;
-try { saved = JSON.parse(localStorage.getItem("sf_waitlist") || "null"); } catch (e) {}
+// sf_wl2: the list was reset on 2026-12-13, so places saved under the old key are ignored.
+try { saved = JSON.parse(localStorage.getItem("sf_wl2") || "null"); } catch (e) {}
+function store() { try { localStorage.setItem("sf_wl2", JSON.stringify(saved)); } catch (e) {} }
 
 var waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.41z"/></svg>';
 var droidIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>';
 
 function joinHTML() {
-  var h = "";
-  if (CFG.whatsapp) h += '<a class="btn wa" href="' + CFG.whatsapp + '" target="_blank" rel="noopener">' + waIcon + "<span>" + T.wa + "</span></a>" +
-    '<div class="or">' + T.or + "</div>";
-  h += '<div class="slot">' +
+  var h = '<div class="slot">' +
     '<div class="seg" role="group"><span class="thumb"></span>' +
       '<button type="button" data-k="email" aria-pressed="true">' + T.email + '</button>' +
       '<button type="button" data-k="phone" aria-pressed="false">' + T.phone + "</button></div>" +
@@ -691,16 +705,77 @@ function joinHTML() {
   return h;
 }
 var shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>';
-function doneHTML(pos, again) {
-  return '<div class="done pop">' + (pos ? '<div class="pos">#<span>' + pos + "</span></div>" : "") +
-    "<p>" + (again ? T.in3 : T.in1) + "</p><p>" + T.in2 + "</p></div>" +
+function doneHTML(pos, again, msg) {
+  return '<div class="done' + (msg ? "" : " pop") + '">' + (pos ? '<div class="pos">#<span>' + pos + "</span></div>" : "") +
+    "<p>" + (again ? T.in3 : T.in1) + "</p><p>" + T.in2 + "</p></div>" + stepHTML(again, msg) +
     (navigator.share ? '<button class="share" type="button" data-share>' + shareIcon + T.share + "</button>" : "");
+}
+// After sign-up: the WhatsApp group, and the other contact (phone after email, email after phone), optional.
+// Joining the group from an email sign-up asks for the phone first.
+function stepHTML(again, msg) {
+  var wa = CFG.whatsapp, h = "";
+  var ask = !again && saved && saved.token && !saved.added ? (saved.kind === "email" ? "phone" : "email") : "";
+  var waLink = '<a class="btn wa" href="' + wa + '" target="_blank" rel="noopener">' + waIcon + "<span>" + T.waJoin + "</span></a>";
+  if (wa && ask !== "phone") h += waLink;
+  if (wa && ask === "phone") h += '<button class="btn wa" type="button" data-wa>' + waIcon + "<span>" + T.waJoin + "</span></button>";
+  if (ask) {
+    var ph = ask === "phone";
+    h += '<div class="more' + (wa && ph ? " hidden" : "") + '"><p class="fine">' + (ph ? (wa ? T.waNeedPhone : T.addPhoneT) : T.addEmailT) + "</p>" +
+      '<form class="field" novalidate><input name="c" maxlength="120" ' +
+      (ph ? 'type="tel" inputmode="tel" autocomplete="tel" placeholder="' + T.phPhone + '" aria-label="' + T.phone + '"'
+          : 'type="email" inputmode="email" autocomplete="email" placeholder="' + T.phEmail + '" aria-label="' + T.email + '"') +
+      '><button class="go" type="submit">' + (wa && ph ? T.next : T.add) + "</button></form></div>";
+  }
+  if (msg) h += '<p class="fine ok">' + msg + "</p>";
+  return h ? '<div class="step">' + h + "</div>" : "";
+}
+function renderDone(again, msg) {
+  joins.forEach(function (b) {
+    var s = b.querySelector(".slot");
+    if (s) { s.innerHTML = doneHTML(saved.pos, again, msg); wireStep(s, again); }
+  });
+}
+function wireStep(slot, again) {
+  var waBtn = slot.querySelector("[data-wa]"), more = slot.querySelector(".more");
+  if (waBtn) waBtn.addEventListener("click", function () {
+    waBtn.classList.add("hidden"); more.classList.remove("hidden"); more.querySelector("input").focus();
+  });
+  if (!more) return;
+  var form = more.querySelector("form"), input = form.c, note = more.querySelector(".fine");
+  var kind = input.type === "tel" ? "phone" : "email";
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = clean(input.value, kind);
+    if (!v) {
+      form.classList.remove("bad"); void form.offsetWidth; form.classList.add("bad");
+      note.textContent = kind === "email" ? T.badEmail : T.badPhone; note.classList.add("err");
+      return;
+    }
+    var go = form.querySelector(".go");
+    go.disabled = true; go.innerHTML = '<span class="spin"></span>';
+    addContact(v, kind).then(function (res) {
+      if (res === "taken") { // already on the list under another sign-up: let them try a different one
+        go.disabled = false; go.textContent = kind === "phone" && CFG.whatsapp ? T.next : T.add;
+        note.textContent = T.taken; note.classList.add("err");
+        return;
+      }
+      saved.added = true;
+      if (res === "missing") saved.token = null;
+      store();
+      renderDone(again, res === "ok" ? T.addedOk : "");
+      if (kind === "phone" && CFG.whatsapp) location.href = CFG.whatsapp;
+    }, function (err) {
+      go.disabled = false; go.textContent = kind === "phone" && CFG.whatsapp ? T.next : T.add;
+      note.textContent = err && err.message === "bad" ? (kind === "email" ? T.badEmail : T.badPhone) : T.fail;
+      note.classList.add("err");
+    });
+  });
 }
 var joins = [$("join1"), $("join2")];
 function render() {
   joins.forEach(function (box) {
     box.innerHTML = joinHTML();
-    if (saved) box.querySelector(".slot").innerHTML = doneHTML(saved.pos, false);
+    if (saved) { var s = box.querySelector(".slot"); s.innerHTML = doneHTML(saved.pos, false); wireStep(s, false); }
     else wire(box);
   });
 }
@@ -724,16 +799,8 @@ function wire(box) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (form.website.value) return; // bots fill hidden fields
-    var v = input.value.trim(), ok;
-    if (kind === "email") { v = v.toLowerCase(); ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && v.length <= 120; }
-    else {
-      // Numbers need a country code. A bare 9-digit number from Poland gets +48.
-      var intl = /^(\+|00)/.test(v), digits = v.replace(/\D/g, "").replace(/^00/, "");
-      if (!intl && (PL || inPoland) && digits.length === 9) { digits = "48" + digits; intl = true; }
-      v = "+" + digits;
-      ok = intl && digits.length >= 8 && digits.length <= 15;
-    }
-    if (!ok) {
+    var v = clean(input.value, kind);
+    if (!v) {
       form.classList.remove("bad"); void form.offsetWidth; form.classList.add("bad");
       fine.textContent = kind === "email" ? T.badEmail : T.badPhone; fine.classList.add("err");
       return;
@@ -741,9 +808,9 @@ function wire(box) {
     var go = form.querySelector(".go");
     go.disabled = true; go.innerHTML = '<span class="spin"></span>';
     save(v, kind).then(function (r) {
-      saved = { pos: r.pos };
-      try { localStorage.setItem("sf_waitlist", JSON.stringify(saved)); } catch (e2) {}
-      joins.forEach(function (b) { var s = b.querySelector(".slot"); if (s) s.innerHTML = doneHTML(r.pos, r.again); });
+      saved = { pos: r.pos, kind: kind, token: r.token, added: false };
+      store();
+      renderDone(r.again);
       celebrate();
     }, function (err) {
       go.disabled = false; go.textContent = T.go;
@@ -753,17 +820,32 @@ function wire(box) {
     });
   });
 }
-function save(contact, kind) {
+// Returns the cleaned contact, or "" when it is not a valid email / phone.
+function clean(v, kind) {
+  v = v.trim();
+  if (kind === "email") { v = v.toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && v.length <= 120 ? v : ""; }
+  // Numbers need a country code. A bare 9-digit number from Poland gets +48.
+  var intl = /^(\+|00)/.test(v), digits = v.replace(/\D/g, "").replace(/^00/, "");
+  if (!intl && (PL || inPoland) && digits.length === 9) { digits = "48" + digits; intl = true; }
+  return intl && digits.length >= 8 && digits.length <= 15 ? "+" + digits : "";
+}
+function post(body) {
   // text/plain keeps this a simple request (no extra CORS round trip); the function reads JSON anyway.
-  return fetch(CFG.api, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({ contact: contact, kind: kind, lang: PL ? "pl" : "en", src: src })
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (d) {
-      if (!res.ok || !d || !d.pos) throw new Error((d && d.error) || "fail");
-      return { pos: d.pos, again: !!d.again };
-    });
+  return fetch(CFG.api, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+    .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, d: d || {} }; }); });
+}
+// Adds the second contact. Resolves "ok", "taken" or "missing"; rejects on bad input or a network error.
+function addContact(contact, kind) {
+  return post({ action: "add", token: saved.token, contact: contact, kind: kind }).then(function (r) {
+    if (r.ok && r.d.ok) return "ok";
+    if (r.d.error === "taken" || r.d.error === "missing") return r.d.error;
+    throw new Error(r.d.error || "fail");
+  });
+}
+function save(contact, kind) {
+  return post({ contact: contact, kind: kind, lang: PL ? "pl" : "en", src: src }).then(function (r) {
+    if (!r.ok || !r.d.pos) throw new Error(r.d.error || "fail");
+    return { pos: r.d.pos, again: !!r.d.again, token: r.d.token || null };
   });
 }
 
