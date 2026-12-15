@@ -248,6 +248,8 @@ footer summary{cursor:pointer;list-style:none}
 footer summary::-webkit-details-marker{display:none}
 footer details p{margin-top:8px;line-height:1.5}
 footer details a{text-decoration:underline}
+footer .adm{flex-basis:100%;text-align:center;margin-top:4px;padding:6px;font-size:11px;opacity:.35;transition:opacity .2s}
+footer .adm:hover,footer .adm:focus-visible{opacity:.85;color:var(--ink)}
 .share{align-self:center;margin-top:14px;height:46px;padding:0 20px;border:0;border-radius:999px;background:rgba(17,17,19,.06);font-weight:600;font-size:15px;cursor:pointer;
   display:inline-flex;align-items:center;gap:8px;transition:background .3s,transform .3s var(--spring)}
 .share:hover{background:rgba(17,17,19,.1)}.share:active{transform:scale(.96)}
@@ -395,6 +397,7 @@ footer details a{text-decoration:underline}
   <a href="https://ericsonart.github.io/focusguard-link/scrollfee/privacy.html" data-t="privacy"></a>
   <a href="../?a=scrollfilter">ScrollFilter</a>
   <details><summary data-t="dataT"></summary><p data-t="dataP"></p></details>
+  <a class="adm" href="panel/" rel="nofollow" data-t="login"></a>
 </footer>
 
 <a class="float" id="float" href="#final"><span data-t="float"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
@@ -461,7 +464,7 @@ var T = PL ? {
   balance: "Saldo", hold: "Przytrzymaj, aby zapłacić", paid: "Odblokowane · 5 min", back: "Nie, wracam", wins: "Wygrane dziś: 2",
   t1: "Scrollowanie", t2: "Wydane", t3: "Próby wejścia",
   final: "Bądź pierwszy.", spent: "Ta strona kosztowała Cię", spentEnd: "scrollowania.",
-  privacy: "Prywatność", world: "Ludek ScrollFee cieszy się. Dotknij, żeby podskoczył.", story: "Jak działa ScrollFee", walletT: "Twoje saldo spada, gdy scrollujesz tę stronę"
+  privacy: "Prywatność", login: "Zaloguj się", world: "Ludek ScrollFee cieszy się. Dotknij, żeby podskoczył.", story: "Jak działa ScrollFee", walletT: "Twoje saldo spada, gdy scrollujesz tę stronę"
 } : {
   soon: "Coming soon to Android & iPhone",
   h1: "Scrolling now\nhas a price.",
@@ -489,7 +492,7 @@ var T = PL ? {
   balance: "Balance", hold: "Hold to pay", paid: "Unlocked · 5 min", back: "No, going back", wins: "Wins today: 2",
   t1: "Scrolling", t2: "Spent", t3: "Attempts",
   final: "Get in first.", spent: "This page cost you", spentEnd: "of scrolling.",
-  privacy: "Privacy", world: "The ScrollFee buddy is cheering. Tap to make him jump.", story: "How ScrollFee works", walletT: "Your balance drops as you scroll this page"
+  privacy: "Privacy", login: "Log in", world: "The ScrollFee buddy is cheering. Tap to make him jump.", story: "How ScrollFee works", walletT: "Your balance drops as you scroll this page"
 };
 if (PL) { document.documentElement.lang = "pl"; CFG.apkSize = CFG.apkSize.replace(".", ","); }
 var $ = function (id) { return document.getElementById(id); };

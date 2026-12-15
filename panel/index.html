@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel · ScrollFee</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F2F2F4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://pnfkhselzunpogusteyn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<main id="login" class="login" hidden>
+  <form class="lcard" id="lform">
+    <div class="brand"><i></i>ScrollFee</div>
+    <h1>Panel właściciela</h1>
+    <label class="sr" for="pw">Hasło</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" maxlength="200" required>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit">Wejdź</button>
+    <a class="back" href="../">← Wróć na stronę</a>
+  </form>
+</main>
+
+<div id="app" class="wrap" hidden>
+  <header class="top">
+    <div class="brand"><i></i>ScrollFee <span class="tag">panel</span></div>
+    <div class="acts">
+      <span class="stamp" id="stamp"></span>
+      <button class="ghost" id="refresh" type="button">Odśwież</button>
+      <button class="ghost" id="logout" type="button">Wyloguj</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Podsumowanie">
+    <div class="kpi hero"><b id="kTotal">–</b><span>Zapisani</span></div>
+    <div class="kpi"><b id="kToday">–</b><span>Dzisiaj</span></div>
+    <div class="kpi"><b id="kWeek">–</b><span>Ostatnie 7 dni</span></div>
+    <div class="kpi"><b id="kEmail">–</b><span>Podali e-mail</span></div>
+    <div class="kpi"><b id="kPhone">–</b><span>Podali telefon</span></div>
+    <div class="kpi"><b id="kBoth">–</b><span>Podali oba</span></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Zapisy dziennie · 30 dni</h2>
+      <p class="read" id="read"></p>
+      <div class="bars" id="bars"></div>
+      <div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+    </div>
+    <div class="card">
+      <h2>Język strony</h2>
+      <div id="langs"></div>
+      <h2 class="gap">Skąd przyszli</h2>
+      <div id="srcs"></div>
+    </div>
+  </section>
+
+  <section class="card list">
+    <div class="lhead">
+      <h2 id="lt">Lista</h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Szukaj…" aria-label="Szukaj na liście" autocomplete="off">
+        <button class="ghost" id="copy" type="button">Kopiuj e-maile</button>
+        <button class="ghost" id="csv" type="button">Pobierz CSV</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>E-mail</th><th>Telefon</th><th>Język</th><th>Źródło</th><th>Zapisano</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden></p>
+    <button class="ghost more" id="more" type="button" hidden>Pokaż więcej</button>
+  </section>
+</div>
+
+<script src="panel.js"></script>
+</body>
+</html>
